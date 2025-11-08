@@ -54,7 +54,15 @@ usePersist();
   background: #fafafa;
 }
 .left-pane{ overflow: auto; min-height: 0; }
-.right-pane{ overflow: auto; height: 100%; padding: 0; border: none; background: transparent; min-height: 0; }
+.right-pane{
+  overflow: auto;
+  height: 100%;
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
 .editor-page.container{ max-width: 100%; }
 .mt{ margin-top: 12px; }
 .hint{ color:#6b7280; }
@@ -67,5 +75,7 @@ usePersist();
 @media print{
   .editor-page .editor-head,
   .editor-page .grid .pane:first-child{ display:none !important; }
+  .editor-page .grid{ display:block !important; height:auto !important; }
+  .right-pane{ height:auto !important; overflow: visible !important; }
 }
 </style>

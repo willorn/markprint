@@ -2,11 +2,27 @@
   <div class="preview-panel">
     <div class="toolbar">
       <span v-if="loading">正在渲染…</span>
-      <span v-else-if="usedPaged === false" class="warn">已回退为流式内容</span>
-      <span v-else class="ok">分页预览</span>
+      <template v-else>
+        <span v-if="usedPaged" class="ok">
+          分页预览
+        </span>
+        <div v-if="usedPaged && pageCount > 0" class="pager">
+          <button class="pg-btn" :disabled="pageIndex<=1" @click="prevPage">‹ 上一页</button>
+          <span class="pg-info">第 {{ pageIndex }} / {{ pageCount }} 页</span>
+          <button class="pg-btn" :disabled="pageIndex>=pageCount" @click="nextPage">下一页 ›</button>
+        </div>
+      </template>
     </div>
     <div v-if="empty" class="empty">请在左侧输入 Markdown 或 TXT 内容</div>
     <div v-else ref="previewRef" class="preview"></div>
+    <div v-if="!empty" class="status">
+      <template v-if="usedPaged">
+        预览完成 · 共 {{ pageCount }} 页
+      </template>
+      <template v-else>
+        预览完成
+      </template>
+    </div>
   </div>
   
 </template>
@@ -22,6 +38,9 @@ const previewRef = ref<HTMLDivElement | null>(null);
 const loading = ref(false);
 const usedPaged = ref<boolean | null>(null);
 const empty = computed(() => !store.content || store.content.trim().length === 0);
+const pageCount = ref(0);
+const pageIndex = ref(1);
+let pageNodes: HTMLElement[] = [];
 
 async function doRender() {
   if (!previewRef.value) return;
@@ -35,8 +54,37 @@ async function doRender() {
   const { html } = renderMarkdownOrTxt(store.content, store.settings.inputMode);
   const res = await renderPreview({ html, settings: store.settings, previewEl: previewRef.value });
   usedPaged.value = res.usedPaged;
+  // 统计分页数
+  if (res.usedPaged) {
+    const nodes = Array.from(previewRef.value?.querySelectorAll('.pagedjs_page') || []) as HTMLElement[];
+    pageNodes = nodes;
+    pageCount.value = nodes.length;
+    if (pageIndex.value > pageCount.value) pageIndex.value = pageCount.value || 1;
+    applyPageVisibility();
+  } else {
+    pageCount.value = 0;
+    pageIndex.value = 1;
+  }
   loading.value = false;
 }
+
+function applyPageVisibility() {
+  if (!usedPaged.value) return;
+  const current = pageIndex.value;
+  for (let i = 0; i < pageNodes.length; i++) {
+    const el = pageNodes[i];
+    if (i === current - 1) {
+      el.classList.add('is-current');
+      el.style.display = 'block';
+    } else {
+      el.classList.remove('is-current');
+      el.style.display = 'none';
+    }
+  }
+}
+
+function prevPage() { if (pageIndex.value > 1) { pageIndex.value--; applyPageVisibility(); } }
+function nextPage() { if (pageIndex.value < pageCount.value) { pageIndex.value++; applyPageVisibility(); } }
 
 onMounted(() => {
   doRender();
@@ -55,16 +103,31 @@ watch(
 
 <style scoped>
 .toolbar{ font-size: 12px; color:#6b7280; margin-bottom: 6px; }
-.warn{ color:#b45309; }
 .ok{ color:#059669; }
+.pager{ display:inline-flex; align-items:center; gap:8px; margin-left: 8px; }
+.pg-btn{ padding: 4px 8px; border:1px solid #e5e7eb; border-radius:6px; background:#fff; cursor:pointer; }
+.pg-btn:disabled{ opacity: .5; cursor: not-allowed; }
+.pg-info{ font-size: 12px; color:#4b5563; }
 .empty{ color:#6b7280; font-size:14px; padding: 16px; background:#f9fafb; border:1px dashed #e5e7eb; border-radius:8px; }
 .preview{ min-height: 100%; padding: 0; background: #fff; border-radius: 0; border:none; }
 /* 去除 Paged.js 预览容器默认间距与投影 */
-:deep(.pagedjs_pages){ padding:0 !important; margin:0 !important; }
+:deep(.pagedjs_pages){ padding:0 !important; margin:0 !important; display:flex; flex-direction:column; align-items:center; }
 :deep(.pagedjs_page){ margin:0 !important; box-shadow:none !important; }
+.status{
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  color:#6b7280;
+  font-size: 12px;
+  padding: 6px 8px;
+}
 @media print{
   /* Ensure only paged content prints, without container padding/border */
   .toolbar, .empty { display:none !important; }
-  .preview{ padding:0 !important; border:none !important; }
+  .status{ display:none !important; }
+  .preview{ padding:0 !important; border:none !important; min-height: auto !important; }
+  /* 打印时强制显示所有分页 */
+  :deep(.pagedjs_page){ display:block !important; }
 }
 </style>

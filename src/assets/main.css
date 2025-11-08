@@ -6,14 +6,32 @@ a{ color: var(--link); text-decoration: none; }
 a:hover{ text-decoration: underline; }
 .container{ max-width: 960px; margin: 0 auto; }
 
+/* Markdown typography tuning: tighten vertical rhythm */
+.print-content{ line-height: inherit; padding: 0 6mm; }
+.print-content p{ margin: 0 0 0.55em; }
+.print-content h1{ margin: 0.6em 0 0.4em; font-size: 1.6em; }
+.print-content h2{ margin: 0.55em 0 0.35em; font-size: 1.4em; }
+.print-content h3{ margin: 0.5em 0 0.3em; font-size: 1.2em; }
+.print-content h4, .print-content h5, .print-content h6{ margin: 0.45em 0 0.25em; }
+.print-content ul, .print-content ol{ margin: 0.35em 0 0.7em; padding-left: 0.6em; list-style-position: inside; }
+.print-content li{ margin: 0.15em 0; }
+.print-content li > p{ margin: 0; }
+.print-content blockquote{ margin: 0.6em 0; padding-left: 0.8em; border-left: 3px solid #e5e7eb; color:#4b5563; }
+.print-content pre{ margin: 0.6em 0; padding: 10px; background: #f6f8fa; border: 1px solid #e5e7eb; border-radius: 6px; overflow:auto; }
+.print-content code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
 /* Print consistency: remove UI chrome; preserve colors */
 @media print{
   body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .app-header{ display:none !important; }
   .left-pane, .actions{ display:none !important; }
-  .right-pane{ border:none !important; padding:0 !important; }
+  .app-main{ height:auto !important; overflow: visible !important; padding: 0 !important; }
+  .editor-page{ height:auto !important; }
+  .editor-page .grid{ display:block !important; height:auto !important; }
+  .right-pane{ border:none !important; padding:0 !important; height:auto !important; overflow: visible !important; }
   .preview-panel .preview{ padding:0 !important; border:none !important; }
   /* Avoid extra margins or shadows around page boxes */
   .pagedjs_page{ box-shadow: none !important; }
+  .pagedjs_pages{ overflow: visible !important; height:auto !important; }
   .container{ max-width: none !important; margin: 0 !important; }
 }
