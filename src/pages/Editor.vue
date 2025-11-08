@@ -1,7 +1,9 @@
 <template>
   <section class="container editor-page">
-    <h2>编辑器</h2>
-    <p class="hint">左侧输入 Markdown/TXT，右侧渲染分页预览（失败自动回退为流式内容）。</p>
+    <div class="editor-head">
+      <h2>编辑器</h2>
+      <span class="hint">左侧输入 Markdown/TXT，右侧渲染分页预览（失败自动回退为流式内容）。</span>
+    </div>
     <div class="grid">
       <div class="pane left-pane">
         <InputPanel />
@@ -32,11 +34,17 @@ usePersist();
 </script>
 
 <style scoped>
+.editor-head{ display:flex; align-items:center; gap:12px; padding:6px 0; flex-wrap:nowrap; }
+.editor-head h2{ margin:0; font-size:16px; font-weight:600; }
+.editor-head .hint{ font-size:12px; color:#6b7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.editor-page{ display:flex; flex-direction: column; height: 100%; }
 .grid{
   display:grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   align-items: start;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .pane{
   min-height: 300px;
@@ -45,10 +53,8 @@ usePersist();
   padding: 12px;
   background: #fafafa;
 }
-.left-pane{
-  overflow: visible; /* 确保下拉不被裁切 */
-}
-.right-pane{ overflow: auto; max-height: calc(100vh - 180px); padding: 0; border: none; background: transparent; }
+.left-pane{ overflow: auto; min-height: 0; }
+.right-pane{ overflow: auto; height: 100%; padding: 0; border: none; background: transparent; min-height: 0; }
 .editor-page.container{ max-width: 100%; }
 .mt{ margin-top: 12px; }
 .hint{ color:#6b7280; }
@@ -56,11 +62,10 @@ usePersist();
 .btn:hover{ filter:brightness(0.95); }
 @media (max-width: 1024px){
   .grid{ grid-template-columns: 1fr; }
-  .right-pane{ max-height: none; }
+  .right-pane{ height: auto; }
 }
 @media print{
-  .editor-page > h2,
-  .editor-page > .hint,
+  .editor-page .editor-head,
   .editor-page .grid .pane:first-child{ display:none !important; }
 }
 </style>

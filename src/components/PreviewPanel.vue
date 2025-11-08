@@ -58,7 +58,7 @@ watch(
 .warn{ color:#b45309; }
 .ok{ color:#059669; }
 .empty{ color:#6b7280; font-size:14px; padding: 16px; background:#f9fafb; border:1px dashed #e5e7eb; border-radius:8px; }
-.preview{ min-height: 300px; padding: 0; background: #fff; border-radius: 0; border:none; }
+.preview{ min-height: 100%; padding: 0; background: #fff; border-radius: 0; border:none; }
 /* 去除 Paged.js 预览容器默认间距与投影 */
 :deep(.pagedjs_pages){ padding:0 !important; margin:0 !important; }
 :deep(.pagedjs_page){ margin:0 !important; box-shadow:none !important; }

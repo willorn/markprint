@@ -1,8 +1,8 @@
 <template>
   <div class="app">
     <header class="app-header">
-      <h1>PDF Maker — Vue3</h1>
-      <nav>
+      <div class="brand">PDF Maker</div>
+      <nav class="nav">
         <RouterLink to="/">首页</RouterLink>
         <RouterLink to="/editor">编辑器</RouterLink>
       </nav>
@@ -18,9 +18,15 @@
 </script>
 
 <style scoped>
-.app-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom: 1px solid #eee; }
-nav { display:flex; gap:12px; }
-.app-main { padding: 16px; }
-a.router-link-active { font-weight: 600; }
+.app-header {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--header-h);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:0 16px; border-bottom: 1px solid #eee; background:#fff;
+}
+.brand { font-weight: 700; letter-spacing: .2px; }
+.nav { display:flex; gap:16px; }
+.nav a { color: inherit; text-decoration: none; padding: 6px 2px; }
+.nav a.router-link-active { color: var(--link); font-weight: 600; border-bottom: 2px solid var(--link); }
+.app-main { height: calc(100vh - var(--header-h)); overflow: hidden; padding: 0 16px; }
 </style>
-
