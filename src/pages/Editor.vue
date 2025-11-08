@@ -21,10 +21,14 @@
 import InputPanel from '@/components/InputPanel.vue';
 import SettingsPanel from '@/components/SettingsPanel.vue';
 import PreviewPanel from '@/components/PreviewPanel.vue';
+import { usePersist } from '@/composables/usePersist';
 
 function onPrint() {
   window.print();
 }
+
+// 启用持久化（加载与防抖保存）
+usePersist();
 </script>
 
 <style scoped>

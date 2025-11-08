@@ -7,8 +7,10 @@ export interface RenderOptions {
   previewEl: HTMLElement;
 }
 
+export interface RenderResult { usedPaged: boolean }
+
 // Render with pagedjs; fallback to flow content on failure/unavailable
-export async function renderPreview(opts: RenderOptions): Promise<void> {
+export async function renderPreview(opts: RenderOptions): Promise<RenderResult> {
   const { html, settings, previewEl } = opts;
   // Inject page CSS
   applyOrUpdateStyle('paged-style', buildPageCss(settings));
@@ -32,7 +34,7 @@ export async function renderPreview(opts: RenderOptions): Promise<void> {
     if (Paged && Paged.Previewer) {
       const previewer = new Paged.Previewer();
       await previewer.preview(content, [], previewEl);
-      return;
+      return { usedPaged: true };
     }
   } catch (e) {
     console.warn('Paged.js render failed, fallback to flow content', e);
@@ -40,5 +42,5 @@ export async function renderPreview(opts: RenderOptions): Promise<void> {
 
   // Fallback: show flow content
   previewEl.appendChild(content);
+  return { usedPaged: false };
 }
-
