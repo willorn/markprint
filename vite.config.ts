@@ -15,6 +15,8 @@ export default defineConfig({
     alias: {
       '@': new URL('./src/', import.meta.url).pathname
     }
+  },
+  test: {
+    environment: 'jsdom'
   }
 });
-

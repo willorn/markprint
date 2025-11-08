@@ -9,12 +9,17 @@
     "preview": "vite preview",
     "lint": "eslint . --ext .ts,.vue",
     "lint:fix": "eslint . --ext .ts,.vue --fix",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest --run"
   },
   "dependencies": {
+    "dompurify": "^3.1.7",
+    "marked": "^12.0.2",
+    "pagedjs": "^0.4.3",
+    "pinia": "^2.1.7",
     "vue": "^3.4.38",
-    "vue-router": "^4.4.5",
-    "pinia": "^2.1.7"
+    "vue-router": "^4.4.5"
   },
   "devDependencies": {
     "@rushstack/eslint-patch": "^1.8.0",
@@ -28,6 +33,7 @@
     "typescript": "^5.5.4",
     "vite": "^5.4.8",
     "vitest": "^1.6.0",
+    "@vue/test-utils": "^2.4.6",
     "vue-tsc": "^2.0.29"
   }
 }
