@@ -15,4 +15,5 @@ a:hover{ text-decoration: underline; }
   .preview-panel .preview{ padding:0 !important; border:none !important; }
   /* Avoid extra margins or shadows around page boxes */
   .pagedjs_page{ box-shadow: none !important; }
+  .container{ max-width: none !important; margin: 0 !important; }
 }

@@ -61,6 +61,8 @@ usePersist();
   .right-pane{ max-height: none; }
 }
 @media print{
-  .editor-page .grid .pane:first-child{ display:none; }
+  .editor-page > h2,
+  .editor-page > .hint,
+  .editor-page .grid .pane:first-child{ display:none !important; }
 }
 </style>
