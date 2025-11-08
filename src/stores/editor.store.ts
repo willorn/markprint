@@ -5,7 +5,7 @@ const defaultSettings: EditorSettings = {
   inputMode: 'md',
   paperSize: 'A4',
   orientation: 'portrait',
-  marginMm: 15,
+  marginMm: 10,
   fontFamily: "-apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui",
   fontSizePt: 12,
   lineHeight: 1.6,
@@ -30,4 +30,3 @@ export const useEditorStore = defineStore('editor', {
     }
   }
 });
-

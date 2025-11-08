@@ -48,10 +48,7 @@ usePersist();
 .left-pane{
   overflow: visible; /* 确保下拉不被裁切 */
 }
-.right-pane{
-  overflow: auto; /* 预览可滚动 */
-  max-height: calc(100vh - 180px);
-}
+.right-pane{ overflow: auto; max-height: calc(100vh - 180px); padding: 0; border: none; background: transparent; }
 .mt{ margin-top: 12px; }
 .hint{ color:#6b7280; }
 .btn{ background:#3b82f6; color:#fff; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }

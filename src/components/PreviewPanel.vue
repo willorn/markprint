@@ -58,7 +58,10 @@ watch(
 .warn{ color:#b45309; }
 .ok{ color:#059669; }
 .empty{ color:#6b7280; font-size:14px; padding: 16px; background:#f9fafb; border:1px dashed #e5e7eb; border-radius:8px; }
-.preview{ min-height: 300px; padding: 8px; background: #fff; border-radius: 6px; border:1px solid #e5e7eb; }
+.preview{ min-height: 300px; padding: 0; background: #fff; border-radius: 0; border:none; }
+/* 去除 Paged.js 预览容器默认间距与投影 */
+:deep(.pagedjs_pages){ padding:0 !important; margin:0 !important; }
+:deep(.pagedjs_page){ margin:0 !important; box-shadow:none !important; }
 @media print{
   /* Ensure only paged content prints, without container padding/border */
   .toolbar, .empty { display:none !important; }
