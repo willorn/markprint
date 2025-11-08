@@ -7,7 +7,7 @@ a:hover{ text-decoration: underline; }
 .container{ max-width: 960px; margin: 0 auto; }
 
 /* Markdown typography tuning: tighten vertical rhythm */
-.print-content{ line-height: inherit; padding: 0 6mm; }
+.print-content{ line-height: inherit; }
 .print-content p{ margin: 0 0 0.55em; }
 .print-content h1{ margin: 0.6em 0 0.4em; font-size: 1.6em; }
 .print-content h2{ margin: 0.55em 0 0.35em; font-size: 1.4em; }
@@ -20,6 +20,42 @@ a:hover{ text-decoration: underline; }
 .print-content pre{ margin: 0.6em 0; padding: 10px; background: #f6f8fa; border: 1px solid #e5e7eb; border-radius: 6px; overflow:auto; }
 .print-content code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
 
+/* Compact density: tighter headings, lists and blocks */
+.print-content.compact{}
+.print-content.compact p{ margin: 0 0 0.4em; }
+.print-content.compact h1{ margin: 0.45em 0 0.3em; font-size: 1.5em; }
+.print-content.compact h2{ margin: 0.4em 0 0.3em; font-size: 1.3em; }
+.print-content.compact h3{ margin: 0.35em 0 0.25em; font-size: 1.15em; }
+.print-content.compact h4, .print-content.compact h5, .print-content.compact h6{ margin: 0.3em 0 0.2em; }
+.print-content.compact ul, .print-content.compact ol{ margin: 0.25em 0 0.5em; padding-left: 0.5em; }
+.print-content.compact li{ margin: 0.1em 0; }
+.print-content.compact blockquote{ margin: 0.45em 0; padding-left: 0.6em; border-left-width: 2px; }
+.print-content.compact pre{ margin: 0.45em 0; padding: 8px; }
+
+/* 更紧凑（compact-more） */
+.print-content.compact-more{}
+.print-content.compact-more p{ margin: 0 0 0.32em; }
+.print-content.compact-more h1{ margin: 0.38em 0 0.25em; font-size: 1.4em; }
+.print-content.compact-more h2{ margin: 0.35em 0 0.24em; font-size: 1.25em; }
+.print-content.compact-more h3{ margin: 0.3em 0 0.2em; font-size: 1.1em; }
+.print-content.compact-more h4, .print-content.compact-more h5, .print-content.compact-more h6{ margin: 0.25em 0 0.18em; }
+.print-content.compact-more ul, .print-content.compact-more ol{ margin: 0.2em 0 0.4em; padding-left: 0.45em; }
+.print-content.compact-more li{ margin: 0.08em 0; }
+.print-content.compact-more blockquote{ margin: 0.35em 0; padding-left: 0.5em; border-left-width: 2px; }
+.print-content.compact-more pre{ margin: 0.35em 0; padding: 7px; }
+
+/* 极致紧凑（compact-ultra） */
+.print-content.compact-ultra{}
+.print-content.compact-ultra p{ margin: 0 0 0.26em; }
+.print-content.compact-ultra h1{ margin: 0.32em 0 0.22em; font-size: 1.32em; }
+.print-content.compact-ultra h2{ margin: 0.3em 0 0.2em; font-size: 1.18em; }
+.print-content.compact-ultra h3{ margin: 0.26em 0 0.18em; font-size: 1.06em; }
+.print-content.compact-ultra h4, .print-content.compact-ultra h5, .print-content.compact-ultra h6{ margin: 0.22em 0 0.16em; }
+.print-content.compact-ultra ul, .print-content.compact-ultra ol{ margin: 0.16em 0 0.34em; padding-left: 0.42em; }
+.print-content.compact-ultra li{ margin: 0.06em 0; }
+.print-content.compact-ultra blockquote{ margin: 0.28em 0; padding-left: 0.45em; border-left-width: 2px; }
+.print-content.compact-ultra pre{ margin: 0.28em 0; padding: 6px; }
+
 /* Print consistency: remove UI chrome; preserve colors */
 @media print{
   body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -27,11 +63,18 @@ a:hover{ text-decoration: underline; }
   .left-pane, .actions{ display:none !important; }
   .app-main{ height:auto !important; overflow: visible !important; padding: 0 !important; }
   .editor-page{ height:auto !important; }
-  .editor-page .grid{ display:block !important; height:auto !important; }
   .right-pane{ border:none !important; padding:0 !important; height:auto !important; overflow: visible !important; }
   .preview-panel .preview{ padding:0 !important; border:none !important; }
   /* Avoid extra margins or shadows around page boxes */
   .pagedjs_page{ box-shadow: none !important; }
   .pagedjs_pages{ overflow: visible !important; height:auto !important; }
   .container{ max-width: none !important; margin: 0 !important; }
+  /* 显示隐藏宿主，打印真实分页 */
+  #paged-host{ position: static !important; left:auto !important; top:auto !important; }
+  /* 打印时页框指示（可开关） */
+  .guides-on .pagedjs_page{ border: 1px dashed #9ca3af !important; }
 }
+
+/* 预览时页框指示（可开关） */
+.guides-on .sv-page{ border: 1px dashed #cbd5e1; }
+.guides-on :is(.pagedjs_page){ border: 1px dashed #e5e7eb; }

@@ -9,28 +9,57 @@
         <InputPanel />
         <SettingsPanel class="mt" />
         <div class="mt actions">
-          <button class="btn" @click="onPrint">打印 / 导出 PDF</button>
+          <button class="btn" :disabled="!canPrint" @click="onPrint">打印 / 导出 PDF</button>
+          <span v-if="!canPrint" class="warn">分页失败时将禁用打印</span>
         </div>
       </div>
       <div class="pane right-pane">
-        <PreviewPanel />
+        <SinglePreviewPanel />
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import InputPanel from '@/components/InputPanel.vue';
-import SettingsPanel from '@/components/SettingsPanel.vue';
-import PreviewPanel from '@/components/PreviewPanel.vue';
-import { usePersist } from '@/composables/usePersist';
+import InputPanel from '@/components/InputPanel.vue'
+import SettingsPanel from '@/components/SettingsPanel.vue'
+import SinglePreviewPanel from '@/components/SinglePreviewPanel.vue'
+import { usePersist } from '@/composables/usePersist'
+import { usePrintHooks } from '@/composables/usePrintHooks'
+import { storeToRefs } from 'pinia'
+import { usePreviewStore } from '@/stores/preview.store'
+import { useEditorStore } from '@/stores/editor.store'
+import { watch, onMounted, onUnmounted } from 'vue'
+const previewStore = usePreviewStore()
+const { canPrint } = storeToRefs(previewStore)
+const editorStore = useEditorStore()
 
-function onPrint() {
-  window.print();
+
+function onPrint () {
+  if (!canPrint.value) return
+  const host = document.getElementById('paged-host')
+  const pages = host ? host.querySelectorAll('.pagedjs_page') : null
+  if (!host || !pages || pages.length === 0) {
+    console.warn('打印被阻止：未找到分页结果')
+    return
+  }
+  window.print()
 }
 
 // 启用持久化（加载与防抖保存）
 usePersist();
+// 启用打印钩子（用户从浏览器菜单触发打印时也尽量保证分页就绪）
+usePrintHooks();
+
+// 页框指示（预览与打印均可见）
+const applyGuideClass = (on: boolean) => {
+  const el = document.documentElement
+  if (on) el.classList.add('guides-on')
+  else el.classList.remove('guides-on')
+}
+onMounted(() => applyGuideClass(!!editorStore.settings.showGuides))
+watch(() => editorStore.settings.showGuides, v => applyGuideClass(!!v))
+onUnmounted(() => applyGuideClass(false))
 </script>
 
 <style scoped>
@@ -68,14 +97,17 @@ usePersist();
 .hint{ color:#6b7280; }
 .btn{ background:#3b82f6; color:#fff; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
 .btn:hover{ filter:brightness(0.95); }
+.btn:disabled{ opacity:.5; cursor:not-allowed; }
+.warn{ margin-left: 8px; color:#b45309; font-size:12px; }
+.mode{ margin-right: 8px; font-size: 12px; color:#374151; }
 @media (max-width: 1024px){
   .grid{ grid-template-columns: 1fr; }
   .right-pane{ height: auto; }
 }
 @media print{
+  /* 打印时隐藏编辑界面两栏，避免占位导致第一页空白 */
   .editor-page .editor-head,
-  .editor-page .grid .pane:first-child{ display:none !important; }
-  .editor-page .grid{ display:block !important; height:auto !important; }
+  .editor-page .grid{ display:none !important; }
   .right-pane{ height:auto !important; overflow: visible !important; }
 }
 </style>

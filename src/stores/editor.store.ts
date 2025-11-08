@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia';
-import type { EditorState, EditorSettings, InputMode, PageNumbering, PaperSize, Orientation } from '@/types/editor';
+import { defineStore } from 'pinia'
+import type { EditorState, EditorSettings } from '@/types/editor'
 
 const defaultSettings: EditorSettings = {
   inputMode: 'md',
@@ -8,9 +8,11 @@ const defaultSettings: EditorSettings = {
   marginMm: 10,
   fontFamily: "-apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui",
   fontSizePt: 12,
-  lineHeight: 1.6,
-  pageNumbering: 'bottom-center'
-};
+  lineHeight: 1.45,
+  pageNumbering: 'bottom-center',
+  density: 'compact',
+  showGuides: false
+}
 
 export const useEditorStore = defineStore('editor', {
   state: (): EditorState => ({
@@ -18,15 +20,15 @@ export const useEditorStore = defineStore('editor', {
     settings: { ...defaultSettings }
   }),
   actions: {
-    setContent(v: string) {
-      this.content = v;
+    setContent (v: string) {
+      this.content = v
     },
-    setSetting<K extends keyof EditorSettings>(key: K, value: EditorSettings[K]) {
-      this.settings[key] = value as any;
+    setSetting<K extends keyof EditorSettings> (key: K, value: EditorSettings[K]) {
+      this.settings[key] = value as any
     },
-    load(settings?: Partial<EditorSettings>, content?: string) {
-      this.settings = { ...defaultSettings, ...(settings || {}) };
-      if (typeof content === 'string') this.content = content;
+    load (settings?: Partial<EditorSettings>, content?: string) {
+      this.settings = { ...defaultSettings, ...(settings || {}) }
+      if (typeof content === 'string') this.content = content
     }
   }
-});
+})

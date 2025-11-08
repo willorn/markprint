@@ -9,7 +9,8 @@ const base = {
   fontFamily: 'system-ui',
   fontSizePt: 12,
   lineHeight: 1.6,
-  pageNumbering: 'bottom-center'
+  pageNumbering: 'bottom-center',
+  density: 'compact'
 } as const;
 
 describe('layout service', () => {
@@ -31,4 +32,3 @@ describe('layout service', () => {
     expect(css).toContain('margin:5mm');
   });
 });
-
