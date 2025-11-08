@@ -34,7 +34,7 @@ usePersist();
 <style scoped>
 .grid{
   display:grid;
-  grid-template-columns: minmax(340px, 420px) 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
   align-items: start;
 }
@@ -49,6 +49,7 @@ usePersist();
   overflow: visible; /* 确保下拉不被裁切 */
 }
 .right-pane{ overflow: auto; max-height: calc(100vh - 180px); padding: 0; border: none; background: transparent; }
+.editor-page.container{ max-width: 100%; }
 .mt{ margin-top: 12px; }
 .hint{ color:#6b7280; }
 .btn{ background:#3b82f6; color:#fff; padding:8px 12px; border-radius:8px; border:none; cursor:pointer; }
