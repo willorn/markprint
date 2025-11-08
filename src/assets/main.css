@@ -6,3 +6,13 @@ a{ color: var(--link); text-decoration: none; }
 a:hover{ text-decoration: underline; }
 .container{ max-width: 960px; margin: 0 auto; }
 
+/* Print consistency: remove UI chrome; preserve colors */
+@media print{
+  body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .app-header{ display:none !important; }
+  .left-pane, .actions{ display:none !important; }
+  .right-pane{ border:none !important; padding:0 !important; }
+  .preview-panel .preview{ padding:0 !important; border:none !important; }
+  /* Avoid extra margins or shadows around page boxes */
+  .pagedjs_page{ box-shadow: none !important; }
+}

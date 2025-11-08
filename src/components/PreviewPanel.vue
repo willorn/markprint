@@ -59,4 +59,9 @@ watch(
 .ok{ color:#059669; }
 .empty{ color:#6b7280; font-size:14px; padding: 16px; background:#f9fafb; border:1px dashed #e5e7eb; border-radius:8px; }
 .preview{ min-height: 300px; padding: 8px; background: #fff; border-radius: 6px; border:1px solid #e5e7eb; }
+@media print{
+  /* Ensure only paged content prints, without container padding/border */
+  .toolbar, .empty { display:none !important; }
+  .preview{ padding:0 !important; border:none !important; }
+}
 </style>
