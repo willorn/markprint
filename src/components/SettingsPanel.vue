@@ -53,9 +53,8 @@ const settings = computed({
 </script>
 
 <style scoped>
-.grid{ display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-label{ display:flex; flex-direction:column; gap:4px; font-size: 13px; }
-select, input{ padding: 6px 8px; }
+.grid{ display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+label{ display:flex; flex-direction:column; gap:4px; font-size: 13px; min-width: 0; }
+select, input{ padding: 6px 8px; width: 100%; min-width: 0; }
 @media (max-width: 960px){ .grid{ grid-template-columns: repeat(2, 1fr); } }
 </style>
-

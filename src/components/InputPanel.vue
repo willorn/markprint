@@ -46,7 +46,7 @@ function onInput() {
 
 <style scoped>
 .row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.row select{ padding:6px 8px; width: 100%; }
+.row span{ white-space: nowrap; }
 .editor{ width:100%; min-height: 280px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
-select{ padding:6px 8px; }
 </style>
-

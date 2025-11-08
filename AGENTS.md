@@ -1,5 +1,9 @@
 # Repository Guidelines
 
+## 强制
+
+- 使用中文回答
+
 ## Project Structure & Module Organization
 - `src/` — application code
   - `pages/` (views like `Home.vue`, `Editor.vue`)
