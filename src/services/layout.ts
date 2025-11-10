@@ -5,11 +5,16 @@ const PAPER_MM: Record<PaperSize, { wmm: number; hmm: number }> = {
   Letter: { wmm: 216, hmm: 279 },
 };
 
-export function buildPageCss(settings: EditorSettings): string {
+export function resolvePageSizeMm(settings: EditorSettings): { wmm: number; hmm: number } {
   const p = PAPER_MM[settings.paperSize] || PAPER_MM.A4;
   const orient = settings.orientation;
   const wmm = orient === 'landscape' ? p.hmm : p.wmm;
   const hmm = orient === 'landscape' ? p.wmm : p.hmm;
+  return { wmm, hmm };
+}
+
+export function buildPageCss(settings: EditorSettings): string {
+  const { wmm, hmm } = resolvePageSizeMm(settings);
   const margin = Math.max(5, settings.marginMm);
   let boxes = '';
   if (settings.pageNumbering !== 'none') {

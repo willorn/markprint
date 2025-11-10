@@ -9,8 +9,10 @@
         <InputPanel />
         <SettingsPanel class="mt" />
         <div class="mt actions">
-          <button class="btn" :disabled="!canPrint" @click="onPrint">打印 / 导出 PDF</button>
-          <span v-if="!canPrint" class="warn">分页失败时将禁用打印</span>
+          <button class="btn" :disabled="!canPrint || exporting" @click="onPrint">
+            {{ exporting ? '导出中…' : '导出 PDF' }}
+          </button>
+          <span v-if="!canPrint" class="warn">分页失败时将禁用导出</span>
         </div>
       </div>
       <div class="pane right-pane">
@@ -29,20 +31,40 @@ import { usePrintHooks } from '@/composables/usePrintHooks';
 import { storeToRefs } from 'pinia';
 import { usePreviewStore } from '@/stores/preview.store';
 import { useEditorStore } from '@/stores/editor.store';
-import { watch, onMounted, onUnmounted } from 'vue';
+import { watch, onMounted, onUnmounted, ref } from 'vue';
+import { renderMarkdownOrTxt } from '@/services/markdown';
+import { exportPdfDirect } from '@/services/pdfExport';
 const previewStore = usePreviewStore();
 const { canPrint } = storeToRefs(previewStore);
 const editorStore = useEditorStore();
+const exporting = ref(false);
 
-function onPrint() {
-  if (!canPrint.value) return;
-  const host = document.getElementById('paged-host');
-  const pages = host ? host.querySelectorAll('.pagedjs_page') : null;
-  if (!host || !pages || pages.length === 0) {
-    console.warn('打印被阻止：未找到分页结果');
-    return;
+function deriveFilePrefix(content: string): string {
+  const lines = content
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  if (lines.length === 0) return 'xxxx';
+  const first = lines[0].replace(/^#+\s*/, '').slice(0, 40);
+  return first || 'xxxx';
+}
+
+async function onPrint() {
+  if (!canPrint.value || exporting.value) return;
+  exporting.value = true;
+  try {
+    const rendered = renderMarkdownOrTxt(editorStore.content, editorStore.settings.inputMode);
+    await exportPdfDirect({
+      html: rendered.html,
+      settings: editorStore.settings,
+      filePrefix: deriveFilePrefix(editorStore.content),
+    });
+  } catch (err) {
+    console.error('导出 PDF 失败', err);
+    window.alert('导出 PDF 失败，请稍后重试');
+  } finally {
+    exporting.value = false;
   }
-  window.print();
 }
 
 // 启用持久化（加载与防抖保存）
