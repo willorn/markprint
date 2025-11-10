@@ -10,7 +10,10 @@ export interface PersistData {
 export function save(data: PersistData) {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
-  } catch {}
+  } catch (err) {
+    // 持久化失败（可能禁用或容量受限），静默忽略
+    void err;
+  }
 }
 
 export function load(): PersistData | null {
@@ -21,10 +24,9 @@ export function load(): PersistData | null {
     if (typeof obj !== 'object' || obj === null) return null;
     return {
       settings: (obj.settings ?? {}) as Partial<EditorSettings>,
-      content: String(obj.content ?? '')
+      content: String(obj.content ?? ''),
     };
   } catch {
     return null;
   }
 }
-

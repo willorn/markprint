@@ -1,8 +1,8 @@
-import type { EditorSettings } from '@/types/editor';
+import type { EditorSettings, PaperSize } from '@/types/editor';
 
-const PAPER_MM: Record<string, { wmm: number; hmm: number }> = {
+const PAPER_MM: Record<PaperSize, { wmm: number; hmm: number }> = {
   A4: { wmm: 210, hmm: 297 },
-  Letter: { wmm: 216, hmm: 279 }
+  Letter: { wmm: 216, hmm: 279 },
 };
 
 export function buildPageCss(settings: EditorSettings): string {
@@ -32,4 +32,3 @@ export function applyOrUpdateStyle(id: string, css: string): HTMLStyleElement {
   el.textContent = css;
   return el;
 }
-

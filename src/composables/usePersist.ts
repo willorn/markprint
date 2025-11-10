@@ -20,10 +20,5 @@ export function usePersist() {
     }, 300);
   };
 
-  watch(
-    () => [store.settings, store.content],
-    triggerSave,
-    { deep: true }
-  );
+  watch(() => [store.settings, store.content], triggerSave, { deep: true });
 }
-

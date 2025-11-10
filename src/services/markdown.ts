@@ -12,7 +12,9 @@ export function renderMarkdownOrTxt(input: string, mode: 'md' | 'txt'): Rendered
     const safe = DOMPurify.sanitize(String(raw));
     return { html: safe };
   }
-  const esc = input.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
+  const esc = input.replace(
+    /[&<>"']/g,
+    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] as string,
+  );
   return { html: `<pre>${esc}</pre>` };
 }
-

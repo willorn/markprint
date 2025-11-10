@@ -10,7 +10,7 @@ const base = {
   fontSizePt: 12,
   lineHeight: 1.6,
   pageNumbering: 'bottom-center',
-  density: 'compact'
+  density: 'compact',
 } as const;
 
 describe('layout service', () => {
@@ -22,7 +22,12 @@ describe('layout service', () => {
   });
 
   it('supports Letter landscape and bottom-right page numbering', () => {
-    const css = buildPageCss({ ...base, paperSize: 'Letter', orientation: 'landscape', pageNumbering: 'bottom-right' });
+    const css = buildPageCss({
+      ...base,
+      paperSize: 'Letter',
+      orientation: 'landscape',
+      pageNumbering: 'bottom-right',
+    });
     expect(css).toContain('size:279mm 216mm');
     expect(css).toContain('@bottom-right');
   });

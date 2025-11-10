@@ -24,12 +24,12 @@ const store = useEditorStore();
 
 const settings = computed({
   get: () => store.settings,
-  set: (v) => store.load(v, store.content)
+  set: (v) => store.load(v, store.content),
 });
 
 const content = computed({
   get: () => store.content,
-  set: (v) => store.setContent(v)
+  set: (v) => store.setContent(v),
 });
 
 const placeholder = '在此粘贴 Markdown 或 TXT 内容…';
@@ -45,8 +45,25 @@ function onInput() {
 </script>
 
 <style scoped>
-.row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.row select{ padding:6px 8px; width: 100%; }
-.row span{ white-space: nowrap; }
-.editor{ width:100%; min-height: 280px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.row select {
+  padding: 6px 8px;
+  width: 100%;
+}
+.row span {
+  white-space: nowrap;
+}
+.editor {
+  width: 100%;
+  min-height: 280px;
+  resize: vertical;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+}
 </style>

@@ -14,4 +14,3 @@ describe('markdown service', () => {
     expect(html.startsWith('<pre>')).toBe(true);
   });
 });
-

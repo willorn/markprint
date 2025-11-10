@@ -6,17 +6,17 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     port: 5173,
-    open: true
+    open: true,
   },
   preview: {
-    port: 5174
+    port: 5174,
   },
   resolve: {
     alias: {
-      '@': new URL('./src/', import.meta.url).pathname
-    }
+      '@': new URL('./src/', import.meta.url).pathname,
+    },
   },
   test: {
-    environment: 'jsdom'
-  }
+    environment: 'jsdom',
+  },
 });

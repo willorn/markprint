@@ -22,4 +22,3 @@ describe('persist service', () => {
     expect(data).toBeNull();
   });
 });
-

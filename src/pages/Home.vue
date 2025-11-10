@@ -7,11 +7,19 @@
   </section>
 </template>
 
-<script setup lang="ts">
-</script>
+<script setup lang="ts"></script>
 
 <style scoped>
-.btn{ display:inline-block; margin-top: 12px; background:#3b82f6; color:#fff; padding:8px 12px; border-radius:8px; }
-.btn:hover{ text-decoration: none; filter: brightness(0.95); }
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: #3b82f6;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.btn:hover {
+  text-decoration: none;
+  filter: brightness(0.95);
+}
 </style>
-

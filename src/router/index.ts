@@ -7,9 +7,8 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: Home },
-    { path: '/editor', name: 'editor', component: Editor }
-  ]
+    { path: '/editor', name: 'editor', component: Editor },
+  ],
 });
 
 export default router;
-
